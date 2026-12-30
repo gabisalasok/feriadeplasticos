@@ -530,7 +530,7 @@
   function buildSingleProductInquiryMessage(product, variant) {
     const unitPrice = variant.precio ?? product.precio;
     return [
-      "Hola, me interesa este producto de Feria de Plásticos MASCARDI:",
+      "Hola, me interesa este producto de Feria de Plásticos:",
       `- 1 x ${product.producto}, ${product.tipo_variante}: ${variant.nombre} — ${formatARS(unitPrice)} (${product.aclaracion_precio})`,
       "",
       "¿Tienen stock disponible?"

@@ -1,9 +1,9 @@
 /*
- * Configuración de Feria de Plásticos — MASCARDI (Formosa, Argentina)
+ * Configuración de Feria de Plásticos — Formosa, Argentina
  */
 window.MASCARDI_CONFIG = {
   businessName: "Feria de Plásticos",
-  brandName: "MASCARDI",
+  featuredBrand: "MASCARDI",
   location: "Formosa",
 
   // Número oficial de WhatsApp del negocio (formato internacional, solo dígitos)

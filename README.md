@@ -1,9 +1,9 @@
-# MASCARDI · Feria de Plásticos — LEEME técnico y guía de actualización
+# Feria de Plásticos (Formosa) — LEEME técnico y guía de actualización
 
-Sitio estático mobile-first para **Feria de Plásticos MASCARDI (Formosa)** con catálogo de 24 productos en 6 categorías y cierre directo por WhatsApp (`3704 515351`).
+Sitio estático mobile-first para **Feria de Plásticos (Formosa)** — primera marca **MASCARDI** — con catálogo de 24 productos en 6 categorías y cierre directo por WhatsApp (`3704 515351`).
 
 ## Dirección de arte y valores técnicos (`ruva-web-pro`)
-- **Identidad:** bloque rectangular sólido rojo señal del logo oficial (`assets/logo-mascardi.webp`), retícula limpia de catálogo industrial-barrial y cero textos explicativos redundantes.
+- **Identidad:** logo oficial del local (`assets/logo-feria-de-plasticos.webp`) junto a `FORMOSA` sin textos repetidos; `MASCARDI` (`assets/logo-mascardi.webp`) presentado como primera marca.
 - **Tokens de color (`styles.css`):**
   - `--brand`: `#D91E18` (contraste 5.14:1 con `#FFFFFF`, pasa AA)
   - `--brand-press`: `#B0140F` (6.72:1 con `#FFFFFF`)
