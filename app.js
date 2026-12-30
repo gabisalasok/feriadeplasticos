@@ -68,6 +68,7 @@
     searchQuery: "",
     selectedVariantByProduct: {},
     activeModalProductId: null,
+    activeModalPhotoIndex: 0,
     cart: new Map(),
     deliveryId: "",
     address: "",
@@ -473,9 +474,22 @@
     }
   }
 
-  function renderProductVisual(product, variant) {
+  function getProductPhotos(product) {
+    if (Array.isArray(product.fotos) && product.fotos.length) {
+      return product.fotos;
+    }
     if (product.foto) {
-      return `<img src="${escapeHtml(product.foto)}" alt="${escapeHtml(product.producto)}" class="product-card__img" width="480" height="360" loading="lazy">`;
+      return [{ src: product.foto, label: "Foto", mode: "contain" }];
+    }
+    return [];
+  }
+
+  function renderProductVisual(product, variant, photoIndex = 0) {
+    const photos = getProductPhotos(product);
+    if (photos.length) {
+      const pic = photos[photoIndex] || photos[0];
+      const coverClass = pic.mode === "cover" ? " product-card__img--cover" : "";
+      return `<img src="${escapeHtml(pic.src)}" alt="${escapeHtml(product.producto)}" class="product-card__img${coverClass}" width="480" height="360" loading="lazy">`;
     }
     return renderProductIllustration(product, variant);
   }
@@ -651,15 +665,19 @@
         : "";
 
       const detail = variant.detalle ? ` · ${escapeHtml(variant.detalle)}` : "";
+      const photos = getProductPhotos(product);
+      const hasPhotoClass = photos.length ? " has-photo" : "";
+      const galleryBadge = photos.length > 1 ? `<span class="badge-gallery">${photos.length} fotos</span>` : "";
 
       return `
         <article class="product-card" data-product-card="${escapeHtml(product.id)}">
-          <button type="button" class="product-card__media" data-action="open-detail" data-product="${escapeHtml(product.id)}" aria-label="Ver detalle de ${escapeHtml(product.producto)}">
+          <button type="button" class="product-card__media${hasPhotoClass}" data-action="open-detail" data-product="${escapeHtml(product.id)}" aria-label="Ver detalle de ${escapeHtml(product.producto)}">
             <div class="product-card__badges">
               <span class="badge-cat">${escapeHtml(product.categoria)}</span>
               ${isPack ? `<span class="badge-pack">${escapeHtml(product.unidad_o_pack)}</span>` : ""}
             </div>
-            ${renderProductVisual(product, variant)}
+            ${renderProductVisual(product, variant, 0)}
+            ${galleryBadge}
             <span class="product-card__zoom" aria-hidden="true">
               <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12.5 3.5h4v4M7.5 16.5h-4v-4M16.5 3.5l-4.8 4.8M3.5 16.5l4.8-4.8"/>
@@ -849,13 +867,35 @@
       { label: variant.detalle ? "Medida" : "Entrega", value: variant.detalle || "Retiro o envío · Formosa" }
     ];
 
+    const photos = getProductPhotos(product);
+    const activePic = photos[state.activeModalPhotoIndex] || photos[0] || null;
+    const stageClasses = [
+      "product-modal__stage",
+      photos.length ? "has-photo" : "",
+      activePic && activePic.mode === "cover" ? "is-cover" : ""
+    ].filter(Boolean).join(" ");
+
+    const thumbsHtml = photos.length > 1
+      ? `<div class="product-modal__thumbs" role="group" aria-label="Fotos del producto">
+          ${photos.map((pic, idx) => `
+            <button type="button" class="modal-thumb ${idx === state.activeModalPhotoIndex ? "is-active" : ""}" data-modal-action="select-photo" data-photo="${idx}" aria-pressed="${idx === state.activeModalPhotoIndex}">
+              <img src="${escapeHtml(pic.src)}" alt="${escapeHtml(pic.label || "Foto")}" width="32" height="32">
+              <span>${escapeHtml(pic.label || `Foto ${idx + 1}`)}</span>
+            </button>
+          `).join("")}
+        </div>`
+      : "";
+
     els.productModalContent.innerHTML = `
-      <div class="product-modal__stage">
+      <div class="${stageClasses}">
         <div class="product-card__badges">
           <span class="badge-cat">${escapeHtml(product.categoria)}</span>
           ${isPack ? `<span class="badge-pack">${escapeHtml(product.unidad_o_pack)}</span>` : ""}
         </div>
-        ${renderProductVisual(product, variant)}
+        <div class="product-modal__stage-main">
+          ${renderProductVisual(product, variant, state.activeModalPhotoIndex)}
+        </div>
+        ${thumbsHtml}
       </div>
 
       <div class="product-modal__info">
@@ -892,6 +932,7 @@
 
   function openProductModal(productId) {
     state.activeModalProductId = productId;
+    state.activeModalPhotoIndex = 0;
     renderProductModal();
     els.productBackdrop.hidden = false;
     els.productModal.hidden = false;
@@ -980,7 +1021,10 @@
     const productId = target.dataset.product;
     const variantIdx = Number(target.dataset.variant);
 
-    if (action === "select-variant") {
+    if (action === "select-photo") {
+      state.activeModalPhotoIndex = Number(target.dataset.photo) || 0;
+      renderProductModal();
+    } else if (action === "select-variant") {
       state.selectedVariantByProduct[productId] = variantIdx;
       renderCatalog(false);
       renderProductModal();

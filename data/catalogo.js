@@ -1,78 +1,147 @@
 /*
- * Catálogo de productos — Feria de Plásticos MASCARDI (22 productos)
- * Para reemplazar por fotos reales, guardá la imagen en `img/` y completá `foto: "img/archivo.webp"`.
+ * Catálogo de productos — Feria de Plásticos (Formosa)
+ * Primeros 8 productos con fotos reales de `assets/products/`.
+ * Cada producto admite `foto` (principal) y `fotos` (galería opcional en el pop-up).
  */
 window.MASCARDI_CATALOGO = [
-  /* ===================== MUEBLES (4) ===================== */
+  /* ===================== PRODUCTOS CON FOTOS REALES (8) ===================== */
   {
-    id: "silla-reforzada",
-    producto: "Silla plástica reforzada",
+    id: "silla-curva",
+    producto: "Silla apilable respaldo curvo",
     categoria: "Muebles",
-    descripcion_corta: "Apilable · patio, galería o comedor",
+    descripcion_corta: "Diseño ergonómico · interior, patio o galería",
     unidad_o_pack: "Unidad",
     aclaracion_precio: "Precio por 1 silla",
-    precio: 18500,
-    foto: "",
+    precio: 24000,
+    foto: "assets/products/silla-curva.webp",
+    fotos: [
+      { src: "assets/products/silla-curva.webp", label: "Vista producto", mode: "contain" },
+      { src: "assets/products/silla-curva-ambiente.webp", label: "En ambiente", mode: "cover" }
+    ],
     ilustracion: "silla",
     tipo_variante: "Color",
     variantes: [
-      { nombre: "Blanco", hex: "#F5F5F2", precio: 18500 },
-      { nombre: "Negro", hex: "#202124", precio: 18500 },
-      { nombre: "Verde", hex: "#2A6B4A", precio: 18500 }
+      { nombre: "Negro", hex: "#202124", precio: 24000 },
+      { nombre: "Blanco", hex: "#F5F5F2", precio: 24000 }
     ]
   },
   {
-    id: "mesa-cuadrada",
-    producto: "Mesa cuadrada apilable",
+    id: "silla-recta",
+    producto: "Silla moderna respaldo recto",
     categoria: "Muebles",
-    descripcion_corta: "75 × 75 cm con orificio para sombrilla",
+    descripcion_corta: "Reforzada y apilable · terminación mate",
     unidad_o_pack: "Unidad",
-    aclaracion_precio: "Precio por 1 mesa",
-    precio: 48900,
-    foto: "",
-    ilustracion: "mesa",
+    aclaracion_precio: "Precio por 1 silla",
+    precio: 25800,
+    foto: "assets/products/silla-recta.webp",
+    ilustracion: "silla",
     tipo_variante: "Color",
     variantes: [
-      { nombre: "Blanco", hex: "#F5F5F2", precio: 48900 },
-      { nombre: "Negro", hex: "#202124", precio: 48900 }
+      { nombre: "Negro", hex: "#202124", precio: 25800 },
+      { nombre: "Blanco", hex: "#F5F5F2", precio: 25800 }
     ]
   },
   {
-    id: "banqueta-alta",
-    producto: "Banqueta reforzada",
+    id: "silla-calada",
+    producto: "Silla respaldo calado horizontal",
     categoria: "Muebles",
-    descripcion_corta: "Apilable · 46 cm de alto antideslizante",
+    descripcion_corta: "Respaldo ventilado · liviana y resistente",
     unidad_o_pack: "Unidad",
-    aclaracion_precio: "Precio por 1 banqueta",
-    precio: 11800,
-    foto: "",
+    aclaracion_precio: "Precio por 1 silla",
+    precio: 27900,
+    foto: "assets/products/silla-calada.webp",
+    ilustracion: "silla",
+    tipo_variante: "Color",
+    variantes: [
+      { nombre: "Negro", hex: "#202124", precio: 27900 },
+      { nombre: "Blanco", hex: "#F5F5F2", precio: 27900 }
+    ]
+  },
+  {
+    id: "silla-espiga",
+    producto: "Silla calada diseño espiga MASCARDI",
+    categoria: "Muebles",
+    descripcion_corta: "Asiento y respaldo calado · apta exterior",
+    unidad_o_pack: "Unidad",
+    aclaracion_precio: "Precio por 1 silla",
+    precio: 29500,
+    foto: "assets/products/silla-espiga.webp",
+    ilustracion: "silla",
+    tipo_variante: "Color",
+    variantes: [
+      { nombre: "Negro", hex: "#202124", precio: 29500 },
+      { nombre: "Blanco", hex: "#F5F5F2", precio: 29500 }
+    ]
+  },
+  {
+    id: "silleta-alta",
+    producto: "Silleta alta con respaldo calado",
+    categoria: "Muebles",
+    descripcion_corta: "Ideal barra, desayuno o quincho · con apoyapiés",
+    unidad_o_pack: "Unidad",
+    aclaracion_precio: "Precio por 1 silleta",
+    precio: 33900,
+    foto: "assets/products/silleta-alta.webp",
     ilustracion: "banqueta",
     tipo_variante: "Color",
     variantes: [
-      { nombre: "Negro", hex: "#202124", precio: 11800 },
-      { nombre: "Blanco", hex: "#F5F5F2", precio: 11800 },
-      { nombre: "Rojo", hex: "#D91E18", precio: 11800 }
+      { nombre: "Negro", hex: "#202124", precio: 33900 },
+      { nombre: "Gris oscuro", hex: "#4A4E52", precio: 33900 }
     ]
   },
   {
-    id: "sillon-playero",
-    producto: "Sillón bajo con apoyabrazos",
+    id: "mesa-redonda",
+    producto: "Mesa redonda reforzada",
     categoria: "Muebles",
-    descripcion_corta: "Respaldo anatómico · exterior e interior",
+    descripcion_corta: "Patas desmontables y orificio central para sombrilla",
     unidad_o_pack: "Unidad",
-    aclaracion_precio: "Precio por 1 sillón",
-    precio: 24500,
-    foto: "",
-    ilustracion: "sillon",
+    aclaracion_precio: "Precio por 1 mesa",
+    precio: 56500,
+    foto: "assets/products/mesa-redonda.webp",
+    ilustracion: "mesa",
     tipo_variante: "Color",
     variantes: [
-      { nombre: "Blanco", hex: "#F5F5F2", precio: 24500 },
-      { nombre: "Verde", hex: "#2A6B4A", precio: 24500 },
-      { nombre: "Azul", hex: "#295A96", precio: 24500 }
+      { nombre: "Negro", hex: "#202124", precio: 56500 },
+      { nombre: "Blanco", hex: "#F5F5F2", precio: 56500 }
+    ]
+  },
+  {
+    id: "organizador-3-niveles",
+    producto: "Carrito organizador 3 niveles",
+    categoria: "Orden",
+    descripcion_corta: "Con ruedas giratorias · cocina, baño o lavadero",
+    unidad_o_pack: "Unidad",
+    aclaracion_precio: "Precio por 1 organizador",
+    precio: 38900,
+    foto: "assets/products/organizador-3-niveles.webp",
+    fotos: [
+      { src: "assets/products/organizador-3-niveles.webp", label: "Vista producto", mode: "contain" },
+      { src: "assets/products/organizador-3-niveles-ambiente.webp", label: "En cocina", mode: "cover" }
+    ],
+    ilustracion: "cajonera",
+    tipo_variante: "Color",
+    variantes: [
+      { nombre: "Negro", hex: "#202124", precio: 38900 },
+      { nombre: "Blanco", hex: "#F5F5F2", precio: 38900 }
+    ]
+  },
+  {
+    id: "cajon-industrial",
+    producto: "Cajón plástico industrial cerrado",
+    categoria: "Orden",
+    descripcion_corta: "52,5 × 36 × 26 cm · apilable con asas laterales",
+    unidad_o_pack: "Unidad",
+    aclaracion_precio: "Precio por 1 cajón",
+    precio: 19500,
+    foto: "assets/products/cajon-industrial.webp",
+    ilustracion: "caja",
+    tipo_variante: "Medida",
+    variantes: [
+      { nombre: "Estándar", detalle: "52,5 × 36 × 26 cm", precio: 19500 }
     ]
   },
 
-  /* ===================== ORDEN (5) ===================== */
+  /* ===================== CATÁLOGO COMPLEMENTARIO (16) ===================== */
   {
     id: "caja-organizadora",
     producto: "Caja organizadora con tapa",
@@ -88,22 +157,6 @@ window.MASCARDI_CATALOGO = [
       { nombre: "15 litros", detalle: "38 × 27 × 20 cm", precio: 14500 },
       { nombre: "30 litros", detalle: "48 × 35 × 25 cm", precio: 21900 },
       { nombre: "50 litros", detalle: "58 × 40 × 32 cm", precio: 29900 }
-    ]
-  },
-  {
-    id: "cajonera-4",
-    producto: "Cajonera 4 cajones con ruedas",
-    categoria: "Orden",
-    descripcion_corta: "82 × 40 × 38 cm · guardado de dormitorio o baño",
-    unidad_o_pack: "Unidad",
-    aclaracion_precio: "Precio por 1 cajonera",
-    precio: 54000,
-    foto: "",
-    ilustracion: "cajonera",
-    tipo_variante: "Color",
-    variantes: [
-      { nombre: "Blanco / Gris", hex: "#E5E7EA", precio: 54000 },
-      { nombre: "Negro", hex: "#25272A", precio: 54000 }
     ]
   },
   {
@@ -156,8 +209,6 @@ window.MASCARDI_CATALOGO = [
       { nombre: "Gris", hex: "#8A8F94", precio: 19800 }
     ]
   },
-
-  /* ===================== COCINA (4) ===================== */
   {
     id: "pack-3-tuppers",
     producto: "Pack de 3 contenedores herméticos",
@@ -225,8 +276,6 @@ window.MASCARDI_CATALOGO = [
       { nombre: "Humo", hex: "#5A6066", precio: 7200 }
     ]
   },
-
-  /* ===================== LIMPIEZA (4) ===================== */
   {
     id: "pack-3-baldes",
     producto: "Pack de 3 baldes reforzados",
@@ -293,8 +342,6 @@ window.MASCARDI_CATALOGO = [
       { nombre: "Gris", hex: "#7E848A", precio: 17900 }
     ]
   },
-
-  /* ===================== ENVASES (3) ===================== */
   {
     id: "bidon-20l",
     producto: "Bidón vacío de 20 litros",
@@ -328,24 +375,6 @@ window.MASCARDI_CATALOGO = [
     ]
   },
   {
-    id: "tambor-tapa",
-    producto: "Tambor plástico con tapa y aro",
-    categoria: "Envases",
-    descripcion_corta: "Alta densidad con cierre metálico hermético",
-    unidad_o_pack: "Unidad",
-    aclaracion_precio: "Precio por 1 tambor vacío",
-    precio: 34000,
-    foto: "",
-    ilustracion: "tambor",
-    tipo_variante: "Tamaño",
-    variantes: [
-      { nombre: "60 litros", detalle: "Ø 40 × 62 cm", precio: 34000 },
-      { nombre: "120 litros", detalle: "Ø 50 × 80 cm", precio: 56000 }
-    ]
-  },
-
-  /* ===================== JARDÍN (2) ===================== */
-  {
     id: "maceta-plato",
     producto: "Maceta redonda con plato",
     categoria: "Jardín",
@@ -377,38 +406,6 @@ window.MASCARDI_CATALOGO = [
       { nombre: "Verde", hex: "#2A6B4A", precio: 9600 },
       { nombre: "Gris", hex: "#767B80", precio: 9600 },
       { nombre: "Rojo", hex: "#D91E18", precio: 9600 }
-    ]
-  },
-  {
-    id: "manguera-15m",
-    producto: "Manguera reforzada con acoples",
-    categoria: "Jardín",
-    descripcion_corta: "1/2 pulgada antituerce · con pico regador",
-    unidad_o_pack: "Unidad",
-    aclaracion_precio: "Precio por 1 rollo con acoples",
-    precio: 16900,
-    foto: "",
-    ilustracion: "manguera",
-    tipo_variante: "Largo",
-    variantes: [
-      { nombre: "15 metros", precio: 16900 },
-      { nombre: "25 metros", precio: 26400 }
-    ]
-  },
-  {
-    id: "pulverizador-2l",
-    producto: "Pulverizador a presión 2 litros",
-    categoria: "Jardín",
-    descripcion_corta: "Boquilla regulable · riego o limpieza",
-    unidad_o_pack: "Unidad",
-    aclaracion_precio: "Precio por 1 pulverizador",
-    precio: 8700,
-    foto: "",
-    ilustracion: "pulverizador",
-    tipo_variante: "Color",
-    variantes: [
-      { nombre: "Verde", hex: "#2A6B4A", precio: 8700 },
-      { nombre: "Rojo", hex: "#D91E18", precio: 8700 }
     ]
   }
 ];
