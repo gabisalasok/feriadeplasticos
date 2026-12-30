@@ -1212,13 +1212,14 @@ input:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 4px 9px 4px 4px;
+  padding: 4px 10px 4px 4px;
   min-height: 40px;
   border-radius: var(--r-sm);
   border: 1.5px solid var(--line-strong);
   background: #FFFFFF;
   font-size: 12px;
   font-weight: 700;
+  white-space: nowrap;
   color: var(--muted);
   transition: border-color var(--t-hover) var(--ease), color var(--t-hover) var(--ease);
 }

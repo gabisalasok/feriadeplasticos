@@ -7,16 +7,16 @@ window.MASCARDI_CATALOGO = [
   /* ===================== PRODUCTOS CON FOTOS REALES (8) ===================== */
   {
     id: "silla-curva",
-    producto: "Silla apilable respaldo curvo",
+    producto: "Silla respaldo curvo",
     categoria: "Muebles",
-    descripcion_corta: "Diseño ergonómico · interior, patio o galería",
+    descripcion_corta: "Apilable · interior, patio o galería",
     unidad_o_pack: "Unidad",
     aclaracion_precio: "Precio por 1 silla",
     precio: 24000,
     foto: "assets/products/silla-curva.webp",
     fotos: [
-      { src: "assets/products/silla-curva.webp", label: "Vista producto", mode: "contain" },
-      { src: "assets/products/silla-curva-ambiente.webp", label: "En ambiente", mode: "cover" }
+      { src: "assets/products/silla-curva.webp", label: "Producto", mode: "contain" },
+      { src: "assets/products/silla-curva-ambiente.webp", label: "Ambiente", mode: "cover" }
     ],
     ilustracion: "silla",
     tipo_variante: "Color",
@@ -27,7 +27,7 @@ window.MASCARDI_CATALOGO = [
   },
   {
     id: "silla-recta",
-    producto: "Silla moderna respaldo recto",
+    producto: "Silla respaldo recto",
     categoria: "Muebles",
     descripcion_corta: "Reforzada y apilable · terminación mate",
     unidad_o_pack: "Unidad",
@@ -43,7 +43,7 @@ window.MASCARDI_CATALOGO = [
   },
   {
     id: "silla-calada",
-    producto: "Silla respaldo calado horizontal",
+    producto: "Silla respaldo calado",
     categoria: "Muebles",
     descripcion_corta: "Respaldo ventilado · liviana y resistente",
     unidad_o_pack: "Unidad",
@@ -59,7 +59,7 @@ window.MASCARDI_CATALOGO = [
   },
   {
     id: "silla-espiga",
-    producto: "Silla calada diseño espiga MASCARDI",
+    producto: "Silla espiga MASCARDI",
     categoria: "Muebles",
     descripcion_corta: "Asiento y respaldo calado · apta exterior",
     unidad_o_pack: "Unidad",
@@ -115,7 +115,7 @@ window.MASCARDI_CATALOGO = [
     precio: 38900,
     foto: "assets/products/organizador-3-niveles.webp",
     fotos: [
-      { src: "assets/products/organizador-3-niveles.webp", label: "Vista producto", mode: "contain" },
+      { src: "assets/products/organizador-3-niveles.webp", label: "Producto", mode: "contain" },
       { src: "assets/products/organizador-3-niveles-ambiente.webp", label: "En cocina", mode: "cover" }
     ],
     ilustracion: "cajonera",
