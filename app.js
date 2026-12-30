@@ -60,7 +60,14 @@
      3. LÓGICA DEL CATÁLOGO Y PEDIDOS POR WHATSAPP (FUNCIONA SIEMPRE)
      ========================================================================= */
   const CONFIG = window.MASCARDI_CONFIG || {};
-  const CATALOG = Array.isArray(window.MASCARDI_CATALOGO) ? window.MASCARDI_CATALOGO : [];
+  const RAW_CATALOG = Array.isArray(window.MASCARDI_CATALOGO) ? window.MASCARDI_CATALOGO : [];
+  // Mostrar únicamente productos con foto real cargada y que no estén marcados como ocultos
+  const CATALOG = RAW_CATALOG.filter((item) => {
+    if (!item || item.oculto === true) return false;
+    const hasMainPhoto = Boolean(item.foto && String(item.foto).trim());
+    const hasGallery = Array.isArray(item.fotos) && item.fotos.some((f) => f && f.src && String(f.src).trim());
+    return hasMainPhoto || hasGallery;
+  });
   const WA_NUMBER = String(CONFIG.whatsappNumber || "5493704515351").replace(/\D/g, "");
 
   const state = {

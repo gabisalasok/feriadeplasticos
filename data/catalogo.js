@@ -1,7 +1,8 @@
 /*
  * Catálogo de productos — Feria de Plásticos (Formosa)
- * Primeros 8 productos con fotos reales de `assets/products/`.
- * Cada producto admite `foto` (principal) y `fotos` (galería opcional en el pop-up).
+ * Regla automática: solo se muestran en la web los productos que tengan una foto real
+ * cargada en `foto` (o `fotos`) y no tengan `oculto: true`.
+ * Los productos de más abajo sin foto quedan ocultos listos para activar cuando cargues sus imágenes.
  */
 window.MASCARDI_CATALOGO = [
   /* ===================== PRODUCTOS CON FOTOS REALES (8) ===================== */
@@ -141,7 +142,9 @@ window.MASCARDI_CATALOGO = [
     ]
   },
 
-  /* ===================== CATÁLOGO COMPLEMENTARIO (16) ===================== */
+  /* ===================== PRODUCTOS OCULTOS / EN BORRADOR (16) =====================
+     Quedan ocultos automáticamente hasta cargar su foto real en `assets/products/`
+     ================================================================================ */
   {
     id: "caja-organizadora",
     producto: "Caja organizadora con tapa",
