@@ -156,14 +156,14 @@ input:focus-visible {
 }
 
 .brand-lockup__mark img {
-  height: clamp(38px, 5.4vw, 60px);
+  height: clamp(34px, 5.4vw, 60px);
   width: auto;
   object-fit: contain;
 }
 
 .brand-lockup__divider {
   width: 1px;
-  height: clamp(28px, 4.2vw, 44px);
+  height: clamp(24px, 4.2vw, 44px);
   background: var(--line-strong);
   flex-shrink: 0;
 }
@@ -178,7 +178,7 @@ input:focus-visible {
 
 .brand-lockup__name {
   font-family: var(--font-display);
-  font-size: clamp(16px, 2.7vw, 32px);
+  font-size: clamp(14.5px, 2.7vw, 32px);
   font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1;
