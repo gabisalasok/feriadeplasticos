@@ -483,6 +483,9 @@ input:focus-visible {
 
 .product-card__media {
   position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
   aspect-ratio: 16 / 10;
   /* Retícula milimetrada sutil derivada de diseño de moldes industriales */
   background-color: var(--surface-stage);
@@ -495,19 +498,46 @@ input:focus-visible {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  cursor: pointer;
 }
 
-/* Marca técnica de esquina (elemento gráfico propio de MASCARDI) */
-.product-card__media::after {
-  content: "";
+.product-card__media:focus-visible {
+  outline-offset: -3px;
+}
+
+.product-card__zoom {
   position: absolute;
   right: 10px;
   bottom: 10px;
-  width: 10px;
-  height: 10px;
-  border-right: 1.5px solid rgba(20, 20, 19, 0.18);
-  border-bottom: 1.5px solid rgba(20, 20, 19, 0.18);
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
+  transition: color var(--t-hover) var(--ease), border-color var(--t-hover) var(--ease), background-color var(--t-hover) var(--ease);
+}
+
+@media (hover: hover) {
+  .product-card__media:hover .product-card__zoom {
+    color: var(--ink);
+    border-color: var(--ink);
+    background: #FFFFFF;
+  }
+
+  .product-card__media:hover .product-card__svg,
+  .product-card__media:hover .product-card__img {
+    scale: 1.03;
+  }
+}
+
+.product-card__img,
+.product-card__svg {
+  transition: scale var(--t-hover) var(--ease);
 }
 
 .product-card__img {
@@ -576,6 +606,26 @@ input:focus-visible {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.product-card__title-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) {
+  .product-card__title-btn:hover {
+    color: var(--brand);
+  }
 }
 
 .product-card__desc {
@@ -1000,6 +1050,177 @@ input:focus-visible {
   background: #2C2B29;
   color: #969288;
   cursor: not-allowed;
+}
+
+/* ==========================================================================
+   6B. POP-UP DETALLE DE PRODUCTO
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 64;
+  background: rgba(20, 20, 19, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.product-modal {
+  position: fixed;
+  z-index: 68;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(94vw, 820px);
+  max-height: 90dvh;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 60px rgba(20, 20, 19, 0.28);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--t-hover) var(--ease), background-color var(--t-hover) var(--ease);
+}
+
+.product-modal__close:hover {
+  border-color: var(--ink);
+  background: #FFFFFF;
+}
+
+.product-modal__content {
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.product-modal__stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-color: var(--surface-stage);
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.product-modal__stage .product-card__svg {
+  width: 84%;
+  height: 84%;
+}
+
+.product-modal__stage .product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-modal__info {
+  padding: 18px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.product-modal__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.product-modal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  padding-right: 34px;
+}
+
+.product-modal__desc {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.product-modal__specs {
+  list-style: none;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.product-modal__specs li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.product-modal__specs span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-light);
+}
+
+.product-modal__specs strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.product-modal__actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+@media (min-width: 760px) {
+  .product-modal__content {
+    grid-template-columns: 1.05fr 1fr;
+  }
+
+  .product-modal__stage {
+    aspect-ratio: auto;
+    min-height: 430px;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .product-modal__info {
+    padding: 24px 24px 24px;
+  }
 }
 
 /* ==========================================================================

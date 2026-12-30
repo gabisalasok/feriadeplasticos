@@ -7,14 +7,14 @@
   <meta name="description" content="Catálogo de Feria de Plásticos en Formosa. Primera marca MASCARDI: muebles, orden, cocina, limpieza, envases y jardín por WhatsApp.">
   <meta name="theme-color" content="#D91E18">
   <meta name="color-scheme" content="light">
-  <link rel="canonical" href="https://gabisalasok.github.io/mascardi/">
+  <link rel="canonical" href="https://gabisalasok.github.io/feriadeplasticos/">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="Feria de Plásticos — Formosa">
   <meta property="og:description" content="Muebles, orden, cocina, limpieza, envases y jardín. Pedidos por WhatsApp al 3704 515351.">
-  <meta property="og:url" content="https://gabisalasok.github.io/mascardi/">
-  <meta property="og:image" content="https://gabisalasok.github.io/mascardi/assets/og-imagen.jpg">
+  <meta property="og:url" content="https://gabisalasok.github.io/feriadeplasticos/">
+  <meta property="og:image" content="https://gabisalasok.github.io/feriadeplasticos/assets/og-imagen.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=20261230d">
+  <link rel="stylesheet" href="styles.css?v=20261230e">
   <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
 </head>
 <body>
@@ -160,6 +160,17 @@
     </div>
   </div>
 
+  <!-- ============== POP-UP DETALLE DE PRODUCTO ============== -->
+  <div id="product-backdrop" class="modal-backdrop" hidden></div>
+  <div id="product-modal" class="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" data-lenis-prevent hidden>
+    <button type="button" id="close-product-modal-btn" class="product-modal__close" aria-label="Cerrar detalle del producto">
+      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M5 5l10 10M15 5 5 15"/>
+      </svg>
+    </button>
+    <div id="product-modal-content" class="product-modal__content" data-lenis-prevent></div>
+  </div>
+
   <!-- ============== DRAWER DE PEDIDO (REVISÁ Y ENVIÁ) ============== -->
   <div id="order-backdrop" class="drawer-backdrop" hidden></div>
   <aside id="order-drawer" class="order-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" data-lenis-prevent hidden>
@@ -265,8 +276,8 @@
   <script src="vendor/SplitText.min.js" defer></script>
   <script src="vendor/lenis.min.js" defer></script>
 
-  <script src="config.js?v=20261230d" defer></script>
-  <script src="data/catalogo.js?v=20261230d" defer></script>
-  <script src="app.js?v=20261230d" defer></script>
+  <script src="config.js?v=20261230e" defer></script>
+  <script src="data/catalogo.js?v=20261230e" defer></script>
+  <script src="app.js?v=20261230e" defer></script>
 </body>
 </html>

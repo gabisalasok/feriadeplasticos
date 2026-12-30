@@ -67,6 +67,7 @@
     activeCategory: "Todos",
     searchQuery: "",
     selectedVariantByProduct: {},
+    activeModalProductId: null,
     cart: new Map(),
     deliveryId: "",
     address: "",
@@ -122,6 +123,11 @@
     copyOrderBtn: $("#copy-order-btn"),
     editOrderBtn: $("#edit-order-btn"),
     newOrderBtn: $("#new-order-btn"),
+
+    productBackdrop: $("#product-backdrop"),
+    productModal: $("#product-modal"),
+    closeProductModalBtn: $("#close-product-modal-btn"),
+    productModalContent: $("#product-modal-content"),
 
     toast: $("#toast")
   };
@@ -514,6 +520,7 @@
 
     renderCatalog(false);
     renderCartIndicators();
+    if (state.activeModalProductId) renderProductModal();
     if (!els.orderDrawer.hidden) renderDrawer();
   }
 
@@ -647,17 +654,24 @@
 
       return `
         <article class="product-card" data-product-card="${escapeHtml(product.id)}">
-          <div class="product-card__media">
+          <button type="button" class="product-card__media" data-action="open-detail" data-product="${escapeHtml(product.id)}" aria-label="Ver detalle de ${escapeHtml(product.producto)}">
             <div class="product-card__badges">
               <span class="badge-cat">${escapeHtml(product.categoria)}</span>
               ${isPack ? `<span class="badge-pack">${escapeHtml(product.unidad_o_pack)}</span>` : ""}
             </div>
             ${renderProductVisual(product, variant)}
-          </div>
+            <span class="product-card__zoom" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12.5 3.5h4v4M7.5 16.5h-4v-4M16.5 3.5l-4.8 4.8M3.5 16.5l4.8-4.8"/>
+              </svg>
+            </span>
+          </button>
 
           <div class="product-card__body">
             <div>
-              <h2 class="product-card__title">${escapeHtml(product.producto)}</h2>
+              <h2 class="product-card__title">
+                <button type="button" class="product-card__title-btn" data-action="open-detail" data-product="${escapeHtml(product.id)}">${escapeHtml(product.producto)}</button>
+              </h2>
               <p class="product-card__desc">${escapeHtml(product.descripcion_corta)}</p>
             </div>
 
@@ -784,7 +798,120 @@
     }
   }
 
+  /* ---------------- Pop-up de detalle de producto ---------------- */
+  function renderProductModal() {
+    const product = CATALOG.find((p) => p.id === state.activeModalProductId);
+    if (!product) return;
+    const selectedIdx = state.selectedVariantByProduct[product.id] || 0;
+    const variant = product.variantes[selectedIdx] || product.variantes[0];
+    const currentPrice = variant.precio ?? product.precio;
+    const key = getLineKey(product.id, selectedIdx);
+    const cartLine = state.cart.get(key);
+    const otherVariants = getOtherVariantsInCart(product.id, selectedIdx);
+    const isPack = /pack|kit/i.test(product.unidad_o_pack);
+    const inquiryUrl = buildWhatsAppUrl(buildSingleProductInquiryMessage(product, variant));
+
+    const variantsHtml = product.variantes.map((v, idx) => {
+      const selected = idx === selectedIdx;
+      const swatch = v.hex ? `<span class="variant-swatch" style="background:${escapeHtml(v.hex)}"></span>` : "";
+      return `
+        <button type="button" class="variant-chip ${selected ? "is-selected" : ""}" data-modal-action="select-variant" data-product="${escapeHtml(product.id)}" data-variant="${idx}" aria-pressed="${selected}">
+          ${swatch}<span>${escapeHtml(v.nombre)}</span>
+        </button>
+      `;
+    }).join("");
+
+    const actionHtml = cartLine
+      ? `
+        <div class="qty-stepper" aria-label="Cantidad de ${escapeHtml(product.producto)}">
+          <button type="button" class="qty-stepper__btn" data-modal-action="dec" data-product="${escapeHtml(product.id)}" data-variant="${selectedIdx}" aria-label="Quitar uno">−</button>
+          <span class="qty-stepper__val">${cartLine.qty} en el pedido</span>
+          <button type="button" class="qty-stepper__btn" data-modal-action="inc" data-product="${escapeHtml(product.id)}" data-variant="${selectedIdx}" aria-label="Sumar uno">+</button>
+        </div>
+      `
+      : `
+        <button type="button" class="btn-add" data-modal-action="add" data-product="${escapeHtml(product.id)}" data-variant="${selectedIdx}">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path d="M10 4v12M4 10h12"/>
+          </svg>
+          <span>Agregar al pedido</span>
+        </button>
+      `;
+
+    const otherNoteHtml = otherVariants.length
+      ? `<p class="variant-other-note">En el pedido: ${escapeHtml(otherVariants.join(", "))}</p>`
+      : "";
+
+    const specs = [
+      { label: "Presentación", value: product.unidad_o_pack },
+      { label: "Categoría", value: product.categoria },
+      { label: product.tipo_variante, value: variant.nombre },
+      { label: variant.detalle ? "Medida" : "Entrega", value: variant.detalle || "Retiro o envío · Formosa" }
+    ];
+
+    els.productModalContent.innerHTML = `
+      <div class="product-modal__stage">
+        <div class="product-card__badges">
+          <span class="badge-cat">${escapeHtml(product.categoria)}</span>
+          ${isPack ? `<span class="badge-pack">${escapeHtml(product.unidad_o_pack)}</span>` : ""}
+        </div>
+        ${renderProductVisual(product, variant)}
+      </div>
+
+      <div class="product-modal__info">
+        <h2 id="product-modal-title" class="product-modal__title">${escapeHtml(product.producto)}</h2>
+        <p class="product-modal__desc">${escapeHtml(product.descripcion_corta)}</p>
+
+        <div class="price-block">
+          <span class="price-block__value">${formatARS(currentPrice)}</span>
+          <span class="price-block__unit">${escapeHtml(product.aclaracion_precio)}</span>
+        </div>
+
+        <div class="variants-block">
+          <div class="variants-block__label">${escapeHtml(product.tipo_variante)}: <strong>${escapeHtml(variant.nombre)}</strong>${variant.detalle ? ` · ${escapeHtml(variant.detalle)}` : ""}</div>
+          <div class="variants-list">${variantsHtml}</div>
+          ${otherNoteHtml}
+        </div>
+
+        <ul class="product-modal__specs">
+          ${specs.map((s) => `<li><span>${escapeHtml(s.label)}</span><strong>${escapeHtml(s.value)}</strong></li>`).join("")}
+        </ul>
+
+        <div class="product-modal__actions">
+          ${actionHtml}
+          <a href="${escapeHtml(inquiryUrl)}" target="_blank" rel="noopener" class="btn-wa-primary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.95-4.31-5.1-4.51-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.16 1.4Z"/>
+            </svg>
+            <span>Me interesa por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    `;
+  }
+
+  function openProductModal(productId) {
+    state.activeModalProductId = productId;
+    renderProductModal();
+    els.productBackdrop.hidden = false;
+    els.productModal.hidden = false;
+    d.body.style.overflow = "hidden";
+    if (lenis) lenis.stop();
+    els.closeProductModalBtn.focus();
+  }
+
+  function closeProductModal() {
+    state.activeModalProductId = null;
+    els.productBackdrop.hidden = true;
+    els.productModal.hidden = true;
+    if (els.orderDrawer.hidden) {
+      d.body.style.overflow = "";
+      if (lenis) lenis.start();
+    }
+  }
+
   function openDrawer() {
+    if (!els.productModal.hidden) closeProductModal();
     renderDrawer();
     els.orderBackdrop.hidden = false;
     els.orderDrawer.hidden = false;
@@ -833,7 +960,9 @@
     const productId = target.dataset.product;
     const variantIdx = Number(target.dataset.variant);
 
-    if (action === "select-variant") {
+    if (action === "open-detail") {
+      openProductModal(productId);
+    } else if (action === "select-variant") {
       state.selectedVariantByProduct[productId] = variantIdx;
       renderCatalog(false);
     } else if (action === "add" || action === "inc") {
@@ -843,6 +972,28 @@
       addOrUpdateCart(productId, variantIdx, -1);
     }
   });
+
+  els.productModalContent.addEventListener("click", (e) => {
+    const target = e.target.closest("[data-modal-action]");
+    if (!target) return;
+    const action = target.dataset.modalAction;
+    const productId = target.dataset.product;
+    const variantIdx = Number(target.dataset.variant);
+
+    if (action === "select-variant") {
+      state.selectedVariantByProduct[productId] = variantIdx;
+      renderCatalog(false);
+      renderProductModal();
+    } else if (action === "add" || action === "inc") {
+      addOrUpdateCart(productId, variantIdx, 1);
+      if (action === "add") showToast("Sumado al pedido");
+    } else if (action === "dec") {
+      addOrUpdateCart(productId, variantIdx, -1);
+    }
+  });
+
+  els.closeProductModalBtn.addEventListener("click", closeProductModal);
+  els.productBackdrop.addEventListener("click", closeProductModal);
 
   els.openCartBtn.addEventListener("click", openDrawer);
   els.headerCartBtn.addEventListener("click", openDrawer);
@@ -950,7 +1101,10 @@
   });
 
   d.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !els.orderDrawer.hidden) closeDrawer();
+    if (e.key === "Escape") {
+      if (!els.productModal.hidden) closeProductModal();
+      else if (!els.orderDrawer.hidden) closeDrawer();
+    }
   });
 
   // Render inicial inmediato del catálogo y contadores
