@@ -366,7 +366,7 @@ window.MASCARDI_CATALOGO = [
     id: "regadera-10l",
     producto: "Regadera con flor desmontable",
     categoria: "Jardín",
-    descripcion_corta: "Capacidad 10 litros · doble asa ergonómica",
+    descripcion_corta: "10 litros · doble asa ergonómica",
     unidad_o_pack: "Unidad",
     aclaracion_precio: "Precio por 1 regadera",
     precio: 9600,
@@ -377,6 +377,38 @@ window.MASCARDI_CATALOGO = [
       { nombre: "Verde", hex: "#2A6B4A", precio: 9600 },
       { nombre: "Gris", hex: "#767B80", precio: 9600 },
       { nombre: "Rojo", hex: "#D91E18", precio: 9600 }
+    ]
+  },
+  {
+    id: "manguera-15m",
+    producto: "Manguera reforzada con acoples",
+    categoria: "Jardín",
+    descripcion_corta: "1/2 pulgada antituerce · con pico regador",
+    unidad_o_pack: "Unidad",
+    aclaracion_precio: "Precio por 1 rollo con acoples",
+    precio: 16900,
+    foto: "",
+    ilustracion: "manguera",
+    tipo_variante: "Largo",
+    variantes: [
+      { nombre: "15 metros", precio: 16900 },
+      { nombre: "25 metros", precio: 26400 }
+    ]
+  },
+  {
+    id: "pulverizador-2l",
+    producto: "Pulverizador a presión 2 litros",
+    categoria: "Jardín",
+    descripcion_corta: "Boquilla regulable · riego o limpieza",
+    unidad_o_pack: "Unidad",
+    aclaracion_precio: "Precio por 1 pulverizador",
+    precio: 8700,
+    foto: "",
+    ilustracion: "pulverizador",
+    tipo_variante: "Color",
+    variantes: [
+      { nombre: "Verde", hex: "#2A6B4A", precio: 8700 },
+      { nombre: "Rojo", hex: "#D91E18", precio: 8700 }
     ]
   }
 ];

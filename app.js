@@ -428,6 +428,31 @@
         </svg>`;
       }
 
+      case "manguera":
+        return `<svg class="product-card__svg" viewBox="0 0 240 180" fill="none" aria-hidden="true">
+          <ellipse cx="120" cy="154" rx="68" ry="8" fill="#D9D5CB"/>
+          <circle cx="114" cy="92" r="52" stroke="#2A6B4A" stroke-width="14" fill="none"/>
+          <circle cx="114" cy="92" r="52" stroke="#183F2B" stroke-width="2.2" fill="none"/>
+          <circle cx="114" cy="92" r="38" stroke="#34825A" stroke-width="11" fill="none"/>
+          <circle cx="114" cy="92" r="38" stroke="#183F2B" stroke-width="2" fill="none"/>
+          <rect x="160" y="76" width="26" height="14" rx="4" fill="#D91E18" stroke="#7A110E" stroke-width="2"/>
+          <rect x="186" y="79" width="14" height="8" rx="2" fill="#202124"/>
+          <text x="114" y="97" text-anchor="middle" fill="#323539" font-family="Archivo, sans-serif" font-weight="800" font-size="14">${escapeHtml(vName)}</text>
+        </svg>`;
+
+      case "pulverizador":
+        return `<svg class="product-card__svg" viewBox="0 0 240 180" fill="none" aria-hidden="true">
+          <ellipse cx="120" cy="158" rx="48" ry="7" fill="#D9D5CB"/>
+          <rect x="108" y="20" width="24" height="10" rx="4" fill="#202124"/>
+          <rect x="116" y="30" width="8" height="14" fill="#202124"/>
+          <path d="M98 44h44v16H98V44Z" fill="#202124"/>
+          <path d="M142 50h22l4 4-4 4h-22v-8Z" fill="#D91E18" stroke="#7A110E" stroke-width="1.6"/>
+          <path d="M98 54H82c-5 0-8 4-8 9v26c0 5 3 9 8 9h14" stroke="#202124" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <path d="M94 60h52l10 86c.5 5-3.5 9-8.5 9h-55c-5 0-9-4-8.5-9L94 60Z" fill="${c}" stroke="${stroke}" stroke-width="2.4"/>
+          <line x1="104" y1="84" x2="102" y2="136" stroke="${hi}" stroke-width="4" stroke-linecap="round"/>
+          <text x="120" y="114" text-anchor="middle" fill="${labelColor}" font-family="Archivo, sans-serif" font-weight="800" font-size="15">2 L</text>
+        </svg>`;
+
       default: // regadera
         return `<svg class="product-card__svg" viewBox="0 0 240 180" fill="none" aria-hidden="true">
           <ellipse cx="120" cy="156" rx="74" ry="8" fill="#D9D5CB"/>
